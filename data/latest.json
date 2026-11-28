@@ -2,7 +2,7 @@
   "institutions": {
     "public": {
       "name": "Public",
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "total": 25583.37,
       "cost_basis": 25333.95,
       "accounts": [
@@ -197,23 +197,23 @@
     },
     "fidelity": {
       "name": "Fidelity",
-      "date": "2026-11-27",
-      "total": 21475.48,
+      "date": "2026-11-28",
+      "total": 21859.78,
       "cost_basis": 22277.65,
       "accounts": [
         {
           "name": "VISA 401K PLAN",
           "type": "401(k)",
-          "value": 21475.48
+          "value": 21859.78
         }
       ],
       "positions": [
         {
           "ticker": "SP.500.INDEX.PL.CL.D",
           "name": "SP 500 INDEX PL CL D - contribution",
-          "value": 11747.45,
+          "value": 11935.34,
           "quantity": 34.1,
-          "price": 344.5,
+          "price": 350.01,
           "cost_basis": 11653.56,
           "accounts": [
             "VISA 401K PLAN"
@@ -222,9 +222,9 @@
         {
           "ticker": "TRP.LRG.CAP.GR.TR.D",
           "name": "Trp Lrg Cap Gr Tr D",
-          "value": 9233.08,
+          "value": 9421.51,
           "quantity": 369.471,
-          "price": 24.99,
+          "price": 25.5,
           "cost_basis": 10102.98,
           "accounts": [
             "VISA 401K PLAN"
@@ -233,9 +233,9 @@
         {
           "ticker": "VG.TOT.STK.MKT.IDX.C",
           "name": "Vg Tot Stk Mkt Idx C",
-          "value": 494.95,
+          "value": 502.93,
           "quantity": 3.367,
-          "price": 147,
+          "price": 149.37,
           "cost_basis": 521.11,
           "accounts": [
             "VISA 401K PLAN"
@@ -245,13 +245,13 @@
     },
     "merrill": {
       "name": "Merrill",
-      "date": "2026-11-27",
-      "total": 40932.73,
+      "date": "2026-11-28",
+      "total": 41237.76,
       "cost_basis": 10789.7,
       "excluded": [
         {
           "name": "Equity",
-          "value": 25039.01
+          "value": 25344.04
         }
       ],
       "accounts": [
@@ -263,16 +263,16 @@
         {
           "name": "Equity",
           "type": "Equity",
-          "value": 25039.01
+          "value": 25344.04
         }
       ],
       "positions": [
         {
           "ticker": "V",
           "name": "Visa Inc - Ordinary Shares - Class A",
-          "value": 25039.01,
+          "value": 25344.04,
           "quantity": 59,
-          "price": 424.39,
+          "price": 429.56,
           "cost_basis": null,
           "accounts": [
             "Equity"
@@ -294,7 +294,7 @@
     },
     "vio": {
       "name": "Vio HYSA",
-      "date": "2026-11-27",
+      "date": "2026-11-28",
       "total": 5101,
       "cost_basis": null,
       "accounts": [
@@ -319,6 +319,6 @@
       ]
     }
   },
-  "date": "2026-11-27",
-  "total": 93092.58
+  "date": "2026-11-28",
+  "total": 93781.91
 }
