@@ -2,7 +2,7 @@
   "institutions": {
     "public": {
       "name": "Public",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "total": 25583.37,
       "cost_basis": 25333.95,
       "accounts": [
@@ -197,7 +197,7 @@
     },
     "fidelity": {
       "name": "Fidelity",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "total": 21859.78,
       "cost_basis": 22277.65,
       "accounts": [
@@ -245,7 +245,7 @@
     },
     "merrill": {
       "name": "Merrill",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "total": 41237.76,
       "cost_basis": 10789.7,
       "excluded": [
@@ -294,7 +294,7 @@
     },
     "vio": {
       "name": "Vio HYSA",
-      "date": "2026-11-28",
+      "date": "2026-11-29",
       "total": 5101,
       "cost_basis": null,
       "accounts": [
@@ -319,6 +319,6 @@
       ]
     }
   },
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "total": 93781.91
 }
