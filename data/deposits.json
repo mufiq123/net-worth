@@ -363,6 +363,18 @@
         "date": "2026-11-16",
         "amount": 582.18,
         "account": "401(k)"
+      },
+      {
+        "id": "prbqy3QKwJfoabpBqqMZUPJ15y0X36F358mXR",
+        "date": "2026-11-30",
+        "amount": 141.39,
+        "account": "401(k)"
+      },
+      {
+        "id": "XgpQxDKvYAHgPKpQRRJEIBanv84Y6efdZnKDB",
+        "date": "2026-11-30",
+        "amount": 565.59,
+        "account": "401(k)"
       }
     ]
   },
