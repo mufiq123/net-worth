@@ -2,7 +2,7 @@
   "institutions": {
     "public": {
       "name": "Public",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "total": 25969.84,
       "cost_basis": 25333.95,
       "accounts": [
@@ -197,7 +197,7 @@
     },
     "fidelity": {
       "name": "Fidelity",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "total": 21859.78,
       "cost_basis": null,
       "accounts": [
@@ -245,7 +245,7 @@
     },
     "merrill": {
       "name": "Merrill",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "total": 41160,
       "cost_basis": 10789.7,
       "excluded": [
@@ -256,14 +256,14 @@
       ],
       "accounts": [
         {
-          "name": "ESPP",
-          "type": "ESPP",
-          "value": 15863.75
-        },
-        {
           "name": "Equity",
           "type": "Equity",
           "value": 25296.25
+        },
+        {
+          "name": "ESPP",
+          "type": "ESPP",
+          "value": 15863.75
         }
       ],
       "positions": [
@@ -294,7 +294,7 @@
     },
     "vio": {
       "name": "Vio HYSA",
-      "date": "2026-11-30",
+      "date": "2026-12-01",
       "total": 5101,
       "cost_basis": null,
       "accounts": [
@@ -319,6 +319,6 @@
       ]
     }
   },
-  "date": "2026-11-30",
+  "date": "2026-12-01",
   "total": 94090.62
 }
