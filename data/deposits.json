@@ -307,6 +307,13 @@
         "date": "2026-11-27",
         "amount": 3000,
         "account": "Brokerage"
+      },
+      {
+        "id": "zPy9gx9mdyHKoKqegdP5fAKAbZbyeDsLp4AB0",
+        "date": "2026-12-01",
+        "amount": 0.66,
+        "account": "Roth IRA",
+        "reward": true
       }
     ]
   },
