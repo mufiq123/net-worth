@@ -408,9 +408,14 @@
         "id": "3pjod3y4bzCAnqQ7EEvXSxkRBk8onJUomBoez",
         "date": "2026-11-30",
         "amount": 600
+      },
+      {
+        "id": "6p8oLkAJ4QCj0Jypqq7KU6XAqMoNQvHyvvBoa",
+        "date": "2026-12-02",
+        "amount": 200
       }
     ],
-    "cursor": "CAESJTNwam9kM3k0YnpDQW5xUTdFRXZYU3hrUkJrOG9uSlVvbUJvZXoaDAjyrbzYBhDo8LuuAiIMCPKtvNgGEOjwu64CKgwI8q282AYQ6PC7rgI=",
+    "cursor": "CAESJTZwOG9Ma0FKNFFDajBKeXBxcTdLVTZYQXFNb05Rdkh5dnZCb2EaCwidn8TYBhDQ06ZNIgsInZ/E2AYQ0NOmTSoLCJ2fxNgGENDTpk0=",
     "history_complete": true
   }
 }
