@@ -2,8 +2,8 @@
 
 One-page dashboard of personal investments at **Public** (brokerage + Roth IRA), **Fidelity**
 (401(k)), **Merrill** (ESPP + Visa equity plan) and **Vio Bank** (high-yield savings). A GitHub
-Action pulls from Plaid three
-times a day, rebuilds the page and publishes it on GitHub Pages at
+Action pulls from Plaid every
+hour, rebuilds the page and publishes it on GitHub Pages at
 https://mufiq123.github.io/net-worth/. The repo and the page are public, like O.A. Investments. Technical notes are in [`app.md`](app.md).
 
 Uses the same Plaid account as O.A. Investments: 4 more Items, 5 of the Trial plan's 10 in

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Net Worth dashboard — rebuilt by GitHub Actions from Plaid and hosted on GitHub Pages.",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=24" },
   "scripts": {
     "fetch": "node scripts/fetch.js",
     "build": "node scripts/build.js",

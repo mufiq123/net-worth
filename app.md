@@ -6,7 +6,7 @@ The pipeline is the O.A. Investments one (`../oa-investments/app.md`), extended 
 Item to four.
 
 ```
-cron (6 entries) → gate job → fetch.js → build.js → dist/index.html → deploy-pages
+cron (hourly) → fetch.js → build.js → dist/index.html → deploy-pages
                                   ↓
                      data/{latest,history,deposits}.json  (committed back to main)
 ```
@@ -22,7 +22,7 @@ cron (6 entries) → gate job → fetch.js → build.js → dist/index.html → 
 | `data/latest.json` | Per-institution snapshot: total, cost basis, accounts, positions. |
 | `data/history.json` | `[{date, value, by: {public, fidelity, merrill, vio}}]`, one point per month. |
 | `data/deposits.json` | Per-institution net-deposit method and ledger. See below. |
-| `.github/workflows/daily.yml` | Schedule, gate, fetch, build, commit, deploy. |
+| `.github/workflows/daily.yml` | Hourly schedule, fetch, build, commit, deploy. Runs on Node 24. |
 
 ## Institutions
 
@@ -47,12 +47,24 @@ per institution in the browser from `data-asof` (a `{name: date}` map), so an It
 `ITEM_LOGIN_REQUIRED` shows up as "Fidelity was last updated N days ago" rather than hiding
 inside a fresh-looking total.
 
-**Refresh once, wait once.** `/investments/refresh` goes to all three Items together, then a
-single 30s wait, rather than 90s in sequence.
+**Refresh once, wait once.** `/investments/refresh` goes to the three investment Items
+(Public, Fidelity, Merrill) together, then a single 30s wait, rather than 90s in sequence. Vio
+isn't refreshed on demand (see Bank accounts).
 
 **Scheduled refreshes, not webhooks.** The page has no server to receive Plaid's webhooks, so
-data updates only when the schedule runs. The owner chose this for all three institutions on
+data updates only when the schedule runs. The owner chose this for all the institutions on
 2026-11-03, knowing Plaid recommends webhooks.
+
+**Hourly schedule.** One cron entry, `23 * * * *`: every hour, around the clock, at 23 minutes
+past (GitHub's scheduler is busiest on the hour and starts those firings latest; even so, a
+firing can start well after its time). The owner chose hourly on 2026-12-06 to see changes during
+the day; before that it was three runs a day (9am, noon, 3pm Chicago) behind a gate job that
+handled daylight saving. An hourly schedule needs no gate. Every run calls
+`/investments/refresh` for each investment Item, so that's 72 refresh requests a day. Plaid
+bills that endpoint per request on paid plans; the owner is on the free Trial plan. Set
+`PLAID_REFRESH=false` on the fetch step to read Plaid's own copy instead, which it updates
+1–4 times a day. A refresh that fails or is rate-limited isn't fatal: `fetch.js` falls back to
+Plaid's copy. Snapshot commits happen only when the data changed, so quiet hours add none.
 
 **Cash is one holding.** Securities with `type: cash` or `is_cash_equivalent` (`CUR:USD`,
 SPAXX-style money market funds) become one `Cash` position per institution, and `build.js`
@@ -108,7 +120,8 @@ kept instead.
   transactions unless the ESPP's cost goes missing. `grantAccounts` in `institutions.js`
   marks the grant `exclude_from_gains`: it counts in the total, chart, bar and holdings, but its
   value is taken out before gains are measured (a $0 basis would count it all as gain). The page
-  notes the excluded amount under the stats. `accountLabels` keeps the page's "ESPP" and
+  doesn't note the excluded amount (the owner had that note removed on 2026-11-18); the grant's
+  value shows on its own line in Accounts. `accountLabels` keeps the page's "ESPP" and
   "Equity" names, since Plaid calls them "Visa ESPP LIIA" and "Visa Equity Plan".
 
 **Per-holding gains.** Each holdings row shows value ÷ cost − 1, green or red. Plaid sends no
@@ -171,6 +184,11 @@ whose (checked 2026-11-18), so `employerMatch: 2` in `institutions.js` makes "in
 of everything paid in (base + ledger); the match counts as gain in both views. Holdings still
 show Plaid's cost basis for the 401(k) funds, which includes the match.
 
+Because the match counts as gain, Return mixes two things: how the investments did and the
+free money from the match. So the pre-tax view adds a "Market return" line under the stats,
+the same gain with the match counted as money in: (gain − match) ÷ (net invested + match).
+The after-tax view doesn't show it, at the owner's request.
+
 **Combined gains need every institution.** The stats row appears only when every linked
 institution has an invested figure. A total that silently left one out would overstate the
 gain. Per-institution gains show in the Accounts card as soon as each is known.
@@ -203,7 +221,7 @@ overwritten on each run, so it follows the headline total and freezes at the mon
   up to two weeks old, so these points are close, not exact. Net deposits = the sum of
   `Contributions` rows, $19,417.04 (employee + match; the one dividend is income).
 
-**Inherited unchanged from O.A. Investments:** DST-correct six-cron + gate schedule, history
+**Inherited unchanged from O.A. Investments:** history
 `continue-on-error` on fetch, themed custom properties (a neutral palette: blue `--accent` only for the chart line, green and
 red for gains and losses, and one colour per institution, `--c1..3`, for the allocation bar,
 legend and badge letter), the privacy blur, and the
@@ -213,7 +231,7 @@ days, then switches to months.
 ## Secrets
 
 `PLAID_CLIENT_ID`, `PLAID_SECRET`, `PLAID_ENV`, `PLAID_TOKEN_PUBLIC`,
-`PLAID_TOKEN_FIDELITY`, `PLAID_TOKEN_MERRILL`. `link.js` writes the Plaid ones through `gh secret set`. Plaid access
+`PLAID_TOKEN_FIDELITY`, `PLAID_TOKEN_MERRILL`, `PLAID_TOKEN_VIO`. `link.js` writes the Plaid ones through `gh secret set`. Plaid access
 is read-only and cannot move money.
 
 ## Known limitations
