@@ -30,10 +30,11 @@ jobs:
 
       - run: npm install --no-audit --no-fund
 
-      # continue-on-error: if Plaid is down, the page still deploys from the
-      # data already committed in data/. Per-institution failures are handled
-      # inside fetch.js, which keeps that institution's last snapshot.
+      # continue-on-error: a failed pull mustn't fail the run. Per-institution
+      # failures are handled inside fetch.js, which keeps that institution's
+      # last snapshot; the step fails only when every institution did.
       - name: Pull fresh data from Plaid
+        id: fetch
         continue-on-error: true
         run: node scripts/fetch.js
         env:
@@ -50,19 +51,28 @@ jobs:
 
       # Rebase before pushing: every run shares a branch with whatever the
       # previous run committed, and a stale checkout would be rejected.
+      # A change to the "updated_at" line alone (a run whose numbers didn't
+      # move) isn't committed, so quiet hours add no commits. The page
+      # deployed below still shows this run's time.
       - name: Save the new data
         run: |
           git config user.name "net-worth-bot"
           git config user.email "net-worth-bot@users.noreply.github.com"
           git add data/
-          if ! git diff --cached --quiet; then
+          if ! git diff --cached --quiet -I '"updated_at":'; then
             git commit -m "Snapshot $(TZ=America/Chicago date '+%F %H:%M %Z')"
             git pull --rebase --autostash origin main
             git push
           fi
 
+      # When every institution failed there's nothing new to show, so the
+      # live page is left as it is, keeping its "Last Updated" time from the
+      # last run that worked (the checkout's may be older, as above). A
+      # manual run deploys regardless, so a code change still goes out.
       - uses: actions/upload-pages-artifact@v5
+        if: steps.fetch.outcome == 'success' || github.event_name == 'workflow_dispatch'
         with:
           path: dist/
 
       - uses: actions/deploy-pages@v5
+        if: steps.fetch.outcome == 'success' || github.event_name == 'workflow_dispatch'

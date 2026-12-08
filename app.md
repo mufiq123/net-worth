@@ -66,6 +66,15 @@ bills that endpoint per request on paid plans; the owner is on the free Trial pl
 1–4 times a day. A refresh that fails or is rate-limited isn't fatal: `fetch.js` falls back to
 Plaid's copy. Snapshot commits happen only when the data changed, so quiet hours add none.
 
+**"Last Updated" footer.** `fetch.js` stamps `updated_at` (an ISO time) in `latest.json` on
+every run where at least one institution returned data, and the footer shows it in Chicago
+time ("Last Updated: Dec 8, 2026, 2:24 PM CST"). So that the stamp doesn't make every run a
+commit, the save step ignores a change to the `updated_at` line alone (`git diff -I`); the page
+that run deploys still shows its time. When every institution fails, a scheduled run doesn't
+deploy, so the live page keeps the time of the last run that worked rather than the older,
+committed one. A manual run always deploys, so code changes go out even if Plaid is down.
+Per-institution staleness is still the banner's job.
+
 **Cash is one holding.** Securities with `type: cash` or `is_cash_equivalent` (`CUR:USD`,
 SPAXX-style money market funds) become one `Cash` position per institution, and `build.js`
 merges that across institutions like any other holding. `fetch.js` logs whenever account

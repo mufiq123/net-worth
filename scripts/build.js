@@ -41,6 +41,15 @@ const prettyDate = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 };
+// The footer: when the last run got fresh data from Plaid, in Chicago time
+// (the build runs in UTC on GitHub). Data from before updated_at existed
+// has only a date.
+const lastUpdated = latest?.updated_at
+  ? 'Last Updated: ' + new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric',
+      hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+    }).format(new Date(latest.updated_at))
+  : asOf ? `Last Updated: ${prettyDate(asOf)}` : '';
 // History starts on the day the first account was linked, so the axis reads
 // in days ("Sep 28") until there is most of a year to show, then in months
 // ("Sep ’26").
@@ -638,7 +647,7 @@ const html = `<!DOCTYPE html>
   <div class="card"><div class="fine" style="margin:0;text-align:left">Holdings show pre-tax values. Turn off after-tax to see them.</div></div>
   </div>
 
-  <div class="fine">${asOf ? `Updated ${prettyDate(asOf)}` : ''}</div>
+  <div class="fine">${lastUpdated}</div>
 </div>
 <script>
   var INST_TOTALS = ${JSON.stringify(Object.fromEntries(insts.map((i) => [i.name, round2(i.total)])))}; var INST_COLORS = ${JSON.stringify(COLORS)}; var INST_SHORT = ${JSON.stringify(insts.map(shortName))}; var AFTER_TAX = ${JSON.stringify(Object.fromEntries(insts.map((i) => [i.name, afterTaxValue(i)])))}; document.getElementById('eye').addEventListener('click', function () { var hidden = document.body.classList.toggle('hide-values'); this.classList.toggle('active', hidden); }); /* After-tax hero toggle: the values come from afterTaxValue() above. */ (function () { var btn = document.getElementById('taxbtn'); var alloc = document.getElementById('alloc'); var legend = document.getElementById('legend'); if (!btn || !alloc || !legend) return; var label = document.getElementById('hero-label'); var value = document.getElementById('hero-value'); var origLabel = label.textContent; var origValue = value.textContent; var origAlloc = alloc.innerHTML; var origLegend = legend.innerHTML; function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); } function money(n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); } var afterTax = false; btn.addEventListener('click', function () { afterTax = !afterTax; btn.classList.toggle('active', afterTax); btn.setAttribute('aria-label', afterTax ? 'Show pre-tax values' : 'Show after-tax values'); if (document.body) document.body.classList.toggle('after-tax', afterTax); if (!afterTax) { label.textContent = origLabel; value.textContent = origValue; alloc.innerHTML = origAlloc; legend.innerHTML = origLegend; return; } var names = Object.keys(INST_TOTALS); var adj = names.map(function (n) { return AFTER_TAX[n]; }); var t = adj.reduce(function (a, b) { return a + b; }, 0); if (!t) return; label.textContent = 'Total value after taxes'; value.textContent = money(t); alloc.innerHTML = names.map(function (n, i) { return adj[i] > 0 ? '<div style="width:' + (adj[i] / t * 100).toFixed(2) + '%;background:' + INST_COLORS[i % INST_COLORS.length] + '"></div>' : ''; }).join(''); legend.innerHTML = names.map(function (n, i) { return '<span><i style="background:' + INST_COLORS[i % INST_COLORS.length] + '"></i>' + esc(INST_SHORT[i]) + ' <b class="money">' + (adj[i] / t * 100).toFixed(0) + '%</b></span>'; }).join(''); }); })();

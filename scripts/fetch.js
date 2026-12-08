@@ -390,6 +390,10 @@ for (const id of Object.keys(latest.institutions)) {
   if (!connected.some((i) => i.id === id)) delete latest.institutions[id];
 }
 latest.date = today;
+// When this run got fresh data, for the page's "Last Updated" line. The
+// workflow doesn't commit a change to this line alone, so quiet hours add no
+// commits; the page it deploys still shows this run's time.
+latest.updated_at = new Date().toISOString();
 latest.total = round2(Object.values(latest.institutions).reduce((s, x) => s + x.total, 0));
 writeFileSync(dataPath('latest.json'), JSON.stringify(latest, null, 2));
 
