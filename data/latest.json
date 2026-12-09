@@ -236,19 +236,19 @@
     "merrill": {
       "name": "Merrill",
       "date": "2026-12-08",
-      "total": 65186.49,
+      "total": 65620.5,
       "cost_basis": 11839.26,
       "excluded": [
         {
           "name": "Equity",
-          "value": 48125.16
+          "value": 48559.17
         }
       ],
       "accounts": [
         {
           "name": "Equity",
           "type": "Equity",
-          "value": 48125.16
+          "value": 48559.17
         },
         {
           "name": "ESPP",
@@ -260,9 +260,9 @@
         {
           "ticker": "V",
           "name": "Visa Inc - Ordinary Shares - Class A",
-          "value": 48125.16,
+          "value": 48559.17,
           "quantity": 111,
-          "price": 433.56,
+          "price": 437.47,
           "cost_basis": null,
           "accounts": [
             "Equity"
@@ -310,6 +310,6 @@
     }
   },
   "date": "2026-12-08",
-  "total": 119361.14,
-  "updated_at": "2026-12-09T03:36:19.816Z"
+  "total": 119795.15,
+  "updated_at": "2026-12-09T05:55:25.043Z"
 }
