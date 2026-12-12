@@ -314,6 +314,12 @@
         "amount": 0.66,
         "account": "Roth IRA",
         "reward": true
+      },
+      {
+        "id": "LM7ZnBZxR7SjOj7bBkmOigJ4joQnX6hZ5kZwp",
+        "date": "2026-12-11",
+        "amount": 200,
+        "account": "Brokerage"
       }
     ]
   },
