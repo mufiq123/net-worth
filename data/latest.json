@@ -2,9 +2,9 @@
   "institutions": {
     "public": {
       "name": "Public",
-      "date": "2026-12-12",
-      "total": 25233.42,
-      "cost_basis": 25337.38,
+      "date": "2026-12-13",
+      "total": 25233.82,
+      "cost_basis": 25337.78,
       "accounts": [
         {
           "name": "Roth IRA",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 14703.27
+          "value": 14703.67
         },
         {
           "name": "RIA Asset Account",
@@ -118,10 +118,10 @@
         {
           "ticker": "CASH",
           "name": "Cash",
-          "value": 804.55,
+          "value": 804.95,
           "quantity": null,
           "price": null,
-          "cost_basis": 804.55,
+          "cost_basis": 804.95,
           "cash": true,
           "accounts": [
             "Brokerage Account",
@@ -187,7 +187,7 @@
     },
     "fidelity": {
       "name": "Fidelity",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "total": 22048.33,
       "cost_basis": 22984.63,
       "accounts": [
@@ -235,7 +235,7 @@
     },
     "merrill": {
       "name": "Merrill",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "total": 64410,
       "cost_basis": 11839.26,
       "excluded": [
@@ -284,7 +284,7 @@
     },
     "vio": {
       "name": "Vio HYSA",
-      "date": "2026-12-12",
+      "date": "2026-12-13",
       "total": 5909.88,
       "cost_basis": null,
       "accounts": [
@@ -309,7 +309,7 @@
       ]
     }
   },
-  "date": "2026-12-12",
-  "total": 117601.63,
-  "updated_at": "2026-12-13T03:03:00.351Z"
+  "date": "2026-12-13",
+  "total": 117602.03,
+  "updated_at": "2026-12-13T18:00:46.198Z"
 }
