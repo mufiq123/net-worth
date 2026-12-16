@@ -3,13 +3,13 @@
     "public": {
       "name": "Public",
       "date": "2026-12-16",
-      "total": 24891.21,
-      "cost_basis": 25269.25,
+      "total": 25169.14,
+      "cost_basis": 25272.29,
       "accounts": [
         {
           "name": "Roth IRA",
           "type": "Roth IRA",
-          "value": 10376.19
+          "value": 10483.77
         },
         {
           "name": "Treasury Account",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 14515.02
+          "value": 14685.37
         },
         {
           "name": "RIA Asset Account",
@@ -41,9 +41,9 @@
         {
           "ticker": "VGT",
           "name": "Vanguard World Fund - Vanguard Information Technology ETF",
-          "value": 6315.56,
+          "value": 6391.63,
           "quantity": 62.57362,
-          "price": 100.93007244906082,
+          "price": 102.1457604658321,
           "cost_basis": 5888.29,
           "accounts": [
             "Brokerage Account"
@@ -52,9 +52,9 @@
         {
           "ticker": "VOO",
           "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
-          "value": 5043.38,
+          "value": 5075.71,
           "quantity": 7.92398,
-          "price": 636.4705615107559,
+          "price": 640.5505819045479,
           "cost_basis": 5284.87,
           "accounts": [
             "Roth IRA"
@@ -63,9 +63,9 @@
         {
           "ticker": "VOO",
           "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
-          "value": 3882.44,
+          "value": 3909.25,
           "quantity": 6.10058,
-          "price": 636.4050631251455,
+          "price": 640.7997272390494,
           "cost_basis": 4130.79,
           "accounts": [
             "Brokerage Account"
@@ -74,9 +74,9 @@
         {
           "ticker": "QQQM",
           "name": "Invesco Exchange-Traded Fund Trust II - Invesco NASDAQ 100 ETF",
-          "value": 2006.34,
+          "value": 2023.49,
           "quantity": 7.67637,
-          "price": 261.3657236428155,
+          "price": 263.59985253446615,
           "cost_basis": 2360.9,
           "accounts": [
             "Roth IRA"
@@ -85,9 +85,9 @@
         {
           "ticker": "ARKG",
           "name": "ARK ETF Trust - ARK Genomic Revolution ETF",
-          "value": 1515.81,
+          "value": 1578.87,
           "quantity": 35.88333,
-          "price": 42.242734997002785,
+          "price": 44.00009698096581,
           "cost_basis": 1550,
           "accounts": [
             "Brokerage Account"
@@ -96,9 +96,9 @@
         {
           "ticker": "VGT",
           "name": "Vanguard World Fund - Vanguard Information Technology ETF",
-          "value": 1472.1,
+          "value": 1489.84,
           "quantity": 14.58538,
-          "price": 100.92983521855446,
+          "price": 102.1461216642967,
           "cost_basis": 1713.88,
           "accounts": [
             "Roth IRA"
@@ -107,9 +107,9 @@
         {
           "ticker": "ARKG",
           "name": "ARK ETF Trust - ARK Genomic Revolution ETF",
-          "value": 1029.62,
+          "value": 1072.45,
           "quantity": 24.37384,
-          "price": 42.242830838308606,
+          "price": 44.00004266869726,
           "cost_basis": 914.91,
           "accounts": [
             "Roth IRA"
@@ -118,9 +118,9 @@
         {
           "ticker": "VHT",
           "name": "Vanguard World Fund - Vanguard Health Care ETF",
-          "value": 763.07,
+          "value": 770.61,
           "quantity": 2.35515,
-          "price": 324.0005944419676,
+          "price": 327.2020890389147,
           "cost_basis": 746,
           "accounts": [
             "Brokerage Account"
@@ -129,9 +129,9 @@
         {
           "ticker": "ANT",
           "name": "Anthropic PBC - Ordinary Shares - Class A",
-          "value": 758.6,
+          "value": 747.16,
           "quantity": 5.63599,
-          "price": 134.59924520802912,
+          "price": 132.5694332317836,
           "cost_basis": 500,
           "accounts": [
             "Brokerage Account"
@@ -140,10 +140,10 @@
         {
           "ticker": "CASH",
           "name": "Cash",
-          "value": 736.42,
+          "value": 739.46,
           "quantity": null,
           "price": null,
-          "cost_basis": 736.42,
+          "cost_basis": 739.46,
           "cash": true,
           "accounts": [
             "Brokerage Account",
@@ -153,9 +153,9 @@
         {
           "ticker": "QQI",
           "name": "Invesco Exchange-Traded Fund Trust II - Invesco Nasdaq International Innovators 100 ETF",
-          "value": 545.38,
+          "value": 550.65,
           "quantity": 23.77441,
-          "price": 22.939791145185097,
+          "price": 23.161458055110515,
           "cost_basis": 606.45,
           "accounts": [
             "Brokerage Account"
@@ -164,9 +164,9 @@
         {
           "ticker": "GOOG",
           "name": "Alphabet Inc - Ordinary Shares - Class C",
-          "value": 520.81,
+          "value": 525.12,
           "quantity": 2,
-          "price": 260.405,
+          "price": 262.56,
           "cost_basis": 556.89,
           "accounts": [
             "Roth IRA"
@@ -175,9 +175,9 @@
         {
           "ticker": "SPCX",
           "name": "Space Exploration Technologies Corp. - Ordinary Shares - Class A",
-          "value": 301.68,
+          "value": 294.9,
           "quantity": 2,
-          "price": 150.84,
+          "price": 147.45,
           "cost_basis": 279.85,
           "accounts": [
             "Roth IRA"
@@ -236,7 +236,7 @@
     "merrill": {
       "name": "Merrill",
       "date": "2026-12-16",
-      "total": 62559,
+      "total": 62633.1,
       "cost_basis": 11839.26,
       "excluded": [
         {
@@ -253,7 +253,7 @@
         {
           "name": "ESPP",
           "type": "ESPP",
-          "value": 16265.34
+          "value": 16339.44
         }
       ],
       "positions": [
@@ -272,9 +272,9 @@
         {
           "ticker": "V",
           "name": "Visa Inc - Ordinary Shares - Class A",
-          "value": 16265.34,
+          "value": 16339.44,
           "quantity": 39,
-          "price": 417.06,
+          "price": 418.96,
           "cost_basis": 11839.26,
           "accounts": [
             "ESPP"
@@ -310,6 +310,6 @@
     }
   },
   "date": "2026-12-16",
-  "total": 115538.12,
-  "updated_at": "2026-12-16T13:35:27.585Z"
+  "total": 115890.15,
+  "updated_at": "2026-12-16T22:15:06.428Z"
 }
