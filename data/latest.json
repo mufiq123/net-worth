@@ -2,9 +2,9 @@
   "institutions": {
     "public": {
       "name": "Public",
-      "date": "2026-12-18",
-      "total": 26685.03,
-      "cost_basis": 25278.39,
+      "date": "2026-12-19",
+      "total": 26689.13,
+      "cost_basis": 25282.49,
       "accounts": [
         {
           "name": "Roth IRA",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15610.77
+          "value": 15614.87
         },
         {
           "name": "RIA Asset Account",
@@ -129,10 +129,10 @@
         {
           "ticker": "CASH",
           "name": "Cash",
-          "value": 789.01,
+          "value": 793.11,
           "quantity": null,
           "price": null,
-          "cost_basis": 789.01,
+          "cost_basis": 793.11,
           "cash": true,
           "accounts": [
             "Brokerage Account",
@@ -187,7 +187,7 @@
     },
     "fidelity": {
       "name": "Fidelity",
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "total": 23365,
       "cost_basis": 23627.35,
       "accounts": [
@@ -235,20 +235,20 @@
     },
     "merrill": {
       "name": "Merrill",
-      "date": "2026-12-18",
-      "total": 63724.23,
+      "date": "2026-12-19",
+      "total": 64231.5,
       "cost_basis": 11839.26,
       "excluded": [
         {
           "name": "Equity",
-          "value": 47024.04
+          "value": 47531.31
         }
       ],
       "accounts": [
         {
           "name": "Equity",
           "type": "Equity",
-          "value": 47024.04
+          "value": 47531.31
         },
         {
           "name": "ESPP",
@@ -260,9 +260,9 @@
         {
           "ticker": "V",
           "name": "Visa Inc - Ordinary Shares - Class A",
-          "value": 47024.04,
+          "value": 47531.31,
           "quantity": 111,
-          "price": 423.64,
+          "price": 428.21,
           "cost_basis": null,
           "accounts": [
             "Equity"
@@ -284,7 +284,7 @@
     },
     "vio": {
       "name": "Vio HYSA",
-      "date": "2026-12-18",
+      "date": "2026-12-19",
       "total": 159.88,
       "cost_basis": null,
       "accounts": [
@@ -309,7 +309,7 @@
       ]
     }
   },
-  "date": "2026-12-18",
-  "total": 113934.14,
-  "updated_at": "2026-12-19T02:19:47.979Z"
+  "date": "2026-12-19",
+  "total": 114445.51,
+  "updated_at": "2026-12-19T08:06:56.758Z"
 }
