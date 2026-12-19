@@ -3,8 +3,8 @@
     "public": {
       "name": "Public",
       "date": "2026-12-19",
-      "total": 26699.17,
-      "cost_basis": 25292.53,
+      "total": 26690.38,
+      "cost_basis": 25283.74,
       "accounts": [
         {
           "name": "Roth IRA",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15623.94
+          "value": 15615.15
         },
         {
           "name": "RIA Asset Account",
@@ -129,10 +129,10 @@
         {
           "ticker": "CASH",
           "name": "Cash",
-          "value": 803.15,
+          "value": 794.36,
           "quantity": null,
           "price": null,
-          "cost_basis": 803.15,
+          "cost_basis": 794.36,
           "cash": true,
           "accounts": [
             "Roth IRA",
@@ -285,20 +285,20 @@
     "vio": {
       "name": "Vio HYSA",
       "date": "2026-12-19",
-      "total": 159.88,
+      "total": 159.99,
       "cost_basis": null,
       "accounts": [
         {
           "name": "ONLINE SAVINGS",
           "type": "Savings",
-          "value": 159.88
+          "value": 159.99
         }
       ],
       "positions": [
         {
           "ticker": "HYSA",
           "name": "High-yield savings",
-          "value": 159.88,
+          "value": 159.99,
           "quantity": null,
           "price": null,
           "cost_basis": null,
@@ -310,6 +310,6 @@
     }
   },
   "date": "2026-12-19",
-  "total": 114455.55,
-  "updated_at": "2026-12-19T14:20:44.661Z"
+  "total": 114446.87,
+  "updated_at": "2026-12-19T18:36:14.435Z"
 }
