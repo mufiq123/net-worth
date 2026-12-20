@@ -3,8 +3,8 @@
     "public": {
       "name": "Public",
       "date": "2026-12-20",
-      "total": 26688.02,
-      "cost_basis": 25281.38,
+      "total": 26697.39,
+      "cost_basis": 25290.75,
       "accounts": [
         {
           "name": "Roth IRA",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15612.79
+          "value": 15622.16
         },
         {
           "name": "RIA Asset Account",
@@ -129,10 +129,10 @@
         {
           "ticker": "CASH",
           "name": "Cash",
-          "value": 792,
+          "value": 801.37,
           "quantity": null,
           "price": null,
-          "cost_basis": 792,
+          "cost_basis": 801.37,
           "cash": true,
           "accounts": [
             "Roth IRA",
@@ -188,22 +188,22 @@
     "fidelity": {
       "name": "Fidelity",
       "date": "2026-12-20",
-      "total": 23365,
+      "total": 23674.53,
       "cost_basis": 23627.35,
       "accounts": [
         {
           "name": "VISA 401K PLAN",
           "type": "401(k)",
-          "value": 23365
+          "value": 23674.53
         }
       ],
       "positions": [
         {
           "ticker": "SP.500.INDEX.PL.CL.D",
           "name": "SP 500 INDEX PL CL D - contribution",
-          "value": 12865.35,
+          "value": 13053.04,
           "quantity": 37.238,
-          "price": 345.49,
+          "price": 350.53,
           "cost_basis": 12733.32,
           "accounts": [
             "VISA 401K PLAN"
@@ -212,9 +212,9 @@
         {
           "ticker": "TRP.LRG.CAP.GR.TR.D",
           "name": "Trp Lrg Cap Gr Tr D",
-          "value": 9731.86,
+          "value": 9842.71,
           "quantity": 369.471,
-          "price": 26.34,
+          "price": 26.64,
           "cost_basis": 10102.98,
           "accounts": [
             "VISA 401K PLAN"
@@ -223,9 +223,9 @@
         {
           "ticker": "VG.TOT.STK.MKT.IDX.C",
           "name": "Vg Tot Stk Mkt Idx C",
-          "value": 767.79,
+          "value": 778.78,
           "quantity": 5.204,
-          "price": 147.54,
+          "price": 149.65,
           "cost_basis": 791.05,
           "accounts": [
             "VISA 401K PLAN"
@@ -310,6 +310,6 @@
     }
   },
   "date": "2026-12-20",
-  "total": 114444.51,
-  "updated_at": "2026-12-20T06:35:53.773Z"
+  "total": 114763.41,
+  "updated_at": "2026-12-20T13:32:15.653Z"
 }
