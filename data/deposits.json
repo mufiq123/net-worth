@@ -320,6 +320,12 @@
         "date": "2026-12-11",
         "amount": 200,
         "account": "Brokerage"
+      },
+      {
+        "id": "Rg7Q3vQOR7to6oAQvJVNiPvNbNVJJPte0gR6D",
+        "date": "2026-12-22",
+        "amount": 10,
+        "account": "Brokerage"
       }
     ]
   },
