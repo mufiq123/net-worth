@@ -421,6 +421,18 @@ const deposits = readJSON('deposits.json', {});
 //   "sweep" / money market legs, moves into a settlement fund;
 //   zero-amount rows, which are position changes such as stock splits
 //   ("Position adjusted" on the NFLX and VGT splits).
+
+// - Also excluded: payouts a holding makes, such as capital-gain
+
+//   distributions, which Plaid can file as deposits attached to that
+
+//   holding (seen at Vanguard, 2026-12-24). Money from outside arrives as
+
+//   plain cash or with no security attached, so a cash/deposit row tied to
+
+//   a real security is gain, not net invested. Contribution and transfer
+
+//   rows are untouched: the 401(k) path uses them.
 const MONEY_KINDS = new Set(['cash/deposit', 'cash/contribution', 'cash/withdrawal']);
 const NOT_MONEY = /cash adjusted|position adjusted|realizedgainloss|sweep/i;
 function classify(tx, secById) {
@@ -429,6 +441,8 @@ function classify(tx, secById) {
   const sec = secById[tx.security_id];
   if (NOT_MONEY.test(tx.name || '')) return { counted: false, why: 'internal' };
   if (sec && sec.is_cash_equivalent && sec.type !== 'cash') return { counted: false, why: 'internal' };
+
+    if (kind === 'cash/deposit' && sec && sec.type && sec.type !== 'cash' && !sec.is_cash_equivalent) return { counted: false, why: 'income' };
   if (!round2(tx.amount || 0)) return { counted: false, why: 'position' };
   // Public's cash rewards count as money in here, but the after-tax toggle
   // treats them as earnings, since the owner didn't deposit them.
@@ -541,7 +555,7 @@ for (const inst of fresh) {
     // entry recorded under an older rule corrects itself; only entries that
     // have aged out of Plaid's window are kept as recorded.
     dep.ledger = Array.isArray(dep.ledger) ? dep.ledger : [];
-    const tally = { counted: 0, internal: 0, position: 0, added: 0, removed: 0, changed: 0 };
+    const tally = { counted: 0, internal: 0, income: 0, position: 0, added: 0, removed: 0, changed: 0 };
     for (const tx of txns) {
       if (tx.date <= dep.base_through) continue; // already inside base
       const c = classify(tx, secById);
@@ -569,7 +583,7 @@ for (const inst of fresh) {
       `${inst.name}: net deposits = base ` +
         (Number.isFinite(dep.base) ? `$${dep.base.toLocaleString('en-US')}` : '(not set yet)') +
         ` + ledger $${sum.toLocaleString('en-US')}. Since ${dep.base_through}: ${tally.counted} money movements counted,` +
-        ` ${tally.internal} internal moves and ${tally.position} position changes left out;` +
+        ` ${tally.internal} internal moves, ${tally.income} holding payouts and ${tally.position} position changes left out;` +
         ` ${tally.added} added, ${tally.removed} removed, ${tally.changed} changed.` +
         ` Plaid history ${dates[0] || '-'} to ${dates[dates.length - 1] || '-'}.`
     );
