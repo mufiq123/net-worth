@@ -7,7 +7,8 @@ import { Configuration, PlaidApi, PlaidEnvironments } from 'plaid';
 import { readFileSync, writeFileSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { INSTITUTIONS } from './institutions.js';
+import { INSTITUTIONS, byId } from './institutions.js';
+import { combined } from './invested.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataPath = (f) => join(root, 'data', f);
@@ -600,7 +601,12 @@ writeFileSync(dataPath('costbasis.json'), JSON.stringify(costbasis, null, 2));
 // the month is what stays as that month's value.
 const history = readJSON('history.json', []);
 const by = Object.fromEntries(Object.entries(latest.institutions).map(([id, x]) => [id, x.total]));
-const point = { date: today, value: latest.total, by };
+// `gains` is what the gains chart needs: the value gains are measured on, the
+// owner's money in and the employer match, all from this run. Saving them with
+// the value means a past month never has to be worked out again. Left out when
+// an institution's figure isn't known.
+const gains = combined(Object.entries(latest.institutions).map(([id, x]) => ({ ...byId[id], id, ...x })), deposits);
+const point = { date: today, value: latest.total, by, ...(gains ? { gains } : {}) };
 const existing = history.findIndex((p) => p.date.slice(0, 7) === today.slice(0, 7));
 if (existing === -1) history.push(point);
 else history[existing] = point;

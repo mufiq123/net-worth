@@ -8,6 +8,7 @@ import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync } from
 import { join, dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { INSTITUTIONS } from './institutions.js';
+import { measure, excludedOf, combined } from './invested.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dataDir = process.env.DATA_DIR ? resolve(process.env.DATA_DIR) : join(root, 'data');
@@ -71,12 +72,15 @@ const tickLabel = (iso) => {
 };
 const signed = (n) => `${n >= 0 ? '+' : '−'}${money(Math.abs(n))}`; // a real minus sign
 
-// ---- growth chart (SVG, time-scaled x axis, y from 0) ----
+// ---- charts (SVG, time-scaled x axis) ----
 // Colors are CSS custom properties, so the chart follows the active theme.
-// Two series are drawn on the same axis: the real one, and the after-tax one
-// (every point times `k`). The page shows one at a time, so toggling to
-// after-tax visibly lowers the line rather than just relabelling it.
-function chartSVG(points, k) {
+// Used for both the net worth line and the gains history. `fmt` writes a
+// point's label, `axisFmt` a gridline's; gridVals runs from the bottom of the
+// plot to the top and must include 0, which the fill is drawn from.
+// With `k`, two series are drawn on the same axis: the real one, and the
+// after-tax one (every point times `k`). The page shows one at a time, so
+// toggling to after-tax visibly lowers the line rather than relabelling it.
+function chartSVG(points, { name, label, fmt, axisFmt, gridVals, k = null, endDx = -12, signed: isSigned = false }) {
   const W = 680, H = 400, PL = 56, PR = 20, PT = 30, PB = 42;
   // The viewBox starts above y=0 purely to give the scrubber's value label
   // somewhere to sit when the point being read is at the top of the plot.
@@ -84,16 +88,13 @@ function chartSVG(points, k) {
   const t = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
   const t0 = t(points[0].date);
   const t1 = t(points[points.length - 1].date);
-  const maxV = Math.max(...points.map((p) => p.value));
-  const yMax = maxV * 1.06 || 1;
+  const yMin = gridVals[0], yMax = gridVals[gridVals.length - 1];
   const X = (tt) => PL + ((tt - t0) / Math.max(t1 - t0, 1)) * (W - PL - PR);
-  const Y = (v) => PT + (1 - v / yMax) * (H - PT - PB);
+  const Y = (v) => PT + (1 - (v - yMin) / (yMax - yMin)) * (H - PT - PB);
 
-
-  const gridVals = [0, yMax / 2, yMax];
   const grid = gridVals.map((v) => `
-      <line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${W - PR}" y2="${Y(v).toFixed(1)}" stroke="var(--rule-strong)" stroke-dasharray="5 5"/>
-      <text class="money" x="${PL - 10}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" font-size="13" fill="var(--ink-muted)">${short$(v)}</text>`).join('');
+      <line x1="${PL}" y1="${Y(v).toFixed(1)}" x2="${W - PR}" y2="${Y(v).toFixed(1)}" stroke="var(${v === 0 && yMin < 0 ? '--ink-muted' : '--rule-strong'})" stroke-dasharray="5 5"/>
+      <text class="money" x="${PL - 10}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" font-size="13" fill="var(--ink-muted)">${axisFmt(v)}</text>`).join('');
 
   const n = points.length;
     // Ticks sit at fractions of the full date range, so labels stay evenly spaced
@@ -111,16 +112,16 @@ function chartSVG(points, k) {
 
   const last = points[n - 1];
   const lx = X(t(last.date));
-  const series = (f, cls, suffix) => {
+  const series = (f, cls) => {
     const line = points.map((p) => `${X(t(p.date)).toFixed(1)},${Y(p.value * f).toFixed(1)}`).join(' ');
     const area = `${PL},${Y(0).toFixed(1)} ${line} ${X(t1).toFixed(1)},${Y(0).toFixed(1)}`;
     const ly = Y(last.value * f);
     return `
     <g class="${cls}">
-      <polygon points="${area}" fill="url(#gg)"/>
+      <polygon points="${area}" fill="url(#fill-${name})"/>
       <polyline points="${line}" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle id="endDot${suffix}" class="endmark" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/>
-      <text id="endLabel${suffix}" class="endmark money" x="${(lx < W / 2 ? lx + 12 : lx - 12).toFixed(1)}" y="${(ly - 14).toFixed(1)}" text-anchor="${lx < W / 2 ? 'start' : 'end'}" font-size="16" font-weight="700" fill="var(--ink-soft)">${money(round2(last.value * f))}</text>
+      <circle class="endmark" cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/>
+      <text class="endmark money" x="${(lx < W / 2 ? lx + 12 : lx + endDx).toFixed(1)}" y="${(ly - 14).toFixed(1)}" text-anchor="${lx < W / 2 ? 'start' : 'end'}" font-size="16" font-weight="700" fill="var(--ink-soft)">${fmt(last.value * f)}</text>
     </g>`;
   };
 
@@ -130,63 +131,48 @@ function chartSVG(points, k) {
   const scrubData = (f) => JSON.stringify(points.map((p) => ({
     x: +X(t(p.date)).toFixed(1),
     y: +Y(p.value * f).toFixed(1),
-    v: money(round2(p.value * f)),
+    v: fmt(p.value * f),
     m: tickLabel(p.date),
   })));
 
+  // The net worth fill fades in the line's colour. A signed chart is green
+  // above zero and red below it, switching exactly on the zero line; the red
+  // deepens again towards the lowest point, so a loss is easy to see.
+  const stop = (at, color, opacity) =>
+    `<stop offset="${(at * 100).toFixed(2)}%" stop-color="var(${color})" stop-opacity="${opacity.toFixed(3)}"/>`;
+  const hi = Math.max(0, ...points.map((p) => p.value)), lo = Math.min(0, ...points.map((p) => p.value));
+  const zero = hi / (hi - lo || 1); // how far down the fill the zero line is
+  const atZero = 0.25 - 0.23 * zero;
+  const stops = isSigned
+    ? [stop(0, '--gain', 0.25), stop(zero, '--gain', atZero), ...(lo < 0 ? [stop(zero, '--loss', atZero), stop(1, '--loss', 0.25)] : [])].join('')
+    : '<stop offset="0%" stop-color="var(--chart-fill-top)"/><stop offset="100%" stop-color="var(--chart-fill-bottom)"/>';
+
   return `
-  <svg class="chart" viewBox="0 ${VT} ${W} ${H - VT}" style="width:100%;height:auto;display:block" role="img" aria-label="Net worth growth chart"
-       data-points='${scrubData(1)}' data-points-tax='${scrubData(k)}' data-w="${W}" data-pl="${PL}" data-pr="${PR}" data-top="${VT + 14}">
+  <svg class="chart" viewBox="0 ${VT} ${W} ${H - VT}" style="width:100%;height:auto;display:block" role="img" aria-label="${label}"
+       data-points='${scrubData(1)}' data-points-tax='${k == null ? '[]' : scrubData(k)}' data-w="${W}" data-pl="${PL}" data-pr="${PR}" data-top="${VT + 14}">
     <defs>
-      <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="var(--chart-fill-top)"/>
-        <stop offset="100%" stop-color="var(--chart-fill-bottom)"/>
+      <linearGradient id="fill-${name}" x1="0" y1="0" x2="0" y2="1">
+        ${stops}
       </linearGradient>
     </defs>
-    ${grid}${series(1, 'pre-only', '')}${series(k, 'tax-only', 'Tax')}
-    <g id="xticks">${xticks}
+    ${grid}${series(1, k == null ? '' : 'pre-only')}${k == null ? '' : series(k, 'tax-only')}
+    <g class="xticks">${xticks}
     </g>
-    <g id="scrub" opacity="0" pointer-events="none">
-      <line id="scrubLine" y1="${PT}" y2="${H - PB}" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="4 4"/>
-      <circle id="scrubDot" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/>
-      <text id="scrubVal" class="money" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)"></text>
-      <text id="scrubMonth" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" y="${H - 12}"></text>
+    <g class="scrub" opacity="0" pointer-events="none">
+      <line class="scrubLine" y1="${PT}" y2="${H - PB}" stroke="var(--ink-muted)" stroke-width="1" stroke-dasharray="4 4"/>
+      <circle class="scrubDot" r="7" fill="var(--surface)" stroke="var(--accent)" stroke-width="3.5"/>
+      <text class="scrubVal money" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)"></text>
+      <text class="scrubMonth" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)" y="${H - 12}"></text>
     </g>
-    <rect id="hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/>
+    <rect x="0" y="0" width="${W}" height="${H}" fill="transparent"/>
   </svg>`;
 }
 
 // ---- what went in, per institution ----
-// history.json records value, not cash flow, so "invested" comes from
-// deposits.json: base + ledger for the ledger method, or the holdings' cost
-// basis for the equity plan. null means not known yet, and the page then
-// shows no gain for that institution rather than a wrong one.
-function invested(inst) {
-  const dep = depositsFile[inst.id];
-  if (!dep) return null;
-  if (dep.method === 'cost_basis') return Number.isFinite(inst.cost_basis) ? inst.cost_basis : null;
-  // A newly linked bank account while Plaid is still fetching its history:
-  // what went in is taken as its balance, so it shows no gain and adds none to
-  // the totals, rather than counting the whole balance as gain.
-  if (dep.history_complete === false) return round2(inst.total);
-  if (!Number.isFinite(dep.base)) return null;
-  const ledger = Array.isArray(dep.ledger) ? dep.ledger : [];
-  const paidIn = dep.base + ledger.reduce((s, e) => s + (Number(e.amount) || 0), 0);
-  // With an employer match, each contribution row holds the owner's dollar
-  // and the employer's `employerMatch` dollars together; only the owner's
-  // share is money they put in. The rest is kept as `match`, for the market
-  // return, which counts the match as money in rather than as gain.
-  if (!inst.employerMatch) return round2(paidIn);
-  const own = round2(paidIn / (1 + inst.employerMatch));
-  inst.match = round2(paidIn - own);
-  return own;
-}
-insts.forEach((i) => { i.invested = invested(i); });
+// See invested.js. null means not known yet.
+insts.forEach((i) => { Object.assign(i, measure(i, depositsFile[i.id])); });
 // A bank account's one row is measured against what went in, so its gain is the interest.
 for (const i of insts) if (i.kind === 'bank') i.positions = i.positions.map((p) => ({ ...p, cost_basis: i.invested }));
-// Holdings with no cost basis by design (the Merrill equity grant) count in
-// the total and the chart but stay out of invested, gains and return.
-const excludedOf = (i) => round2((i.excluded || []).reduce((s, e) => s + e.value, 0));
 
 // ---- after-tax toggle ----
 // What each institution is worth after the owner's rates in institutions.js.
@@ -286,6 +272,29 @@ if (allKnown && inv > 0) {
 } else if (insts.length) {
   const missing = insts.filter((i) => i.invested == null).map((i) => i.name);
   statsHTML = `<div class="fine" style="text-align:left;margin-top:14px">Gains appear once net deposits are known for ${missing.join(', ')}.</div>`;
+}
+
+// ---- gains history ----
+// The Market return figure over time: gain as a percent of the money in by
+// then, with the employer match counted as money in. Each point's figures are
+// saved with it in history.json (fetch.js), measured from the same run as its
+// value. The current point is measured here, so it always agrees with the
+// stats row.
+const pctText = (n, digits = 1) => {
+  const r = Number(n.toFixed(digits)) || 0; // no "−0.0%"
+  return `${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toFixed(digits)}%`;
+};
+const gainsHistory = history.flatMap((p, i) => {
+  const g = i === history.length - 1 ? combined(insts, depositsFile) : p.gains;
+  const paidIn = g ? g.invested + g.match : 0;
+  return paidIn > 0 ? [{ date: p.date, value: (g.value / paidIn - 1) * 100 }] : [];
+});
+// Round gridlines that always include 0, since gains can be negative.
+function percentGrid(values) {
+  const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+  const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find((s) => (hi - lo) / s <= 4) ?? 1000;
+  const first = Math.floor(lo / step), last = Math.max(Math.ceil(hi / step), first + 1);
+  return Array.from({ length: last - first + 1 }, (_, i) => (first + i) * step);
 }
 
 // ---- institutions ----
@@ -457,9 +466,22 @@ if (positions.length) {
   rows = `<div style="padding:18px 0;color:var(--ink-muted)">Holdings appear after the first data refresh.</div>`;
 }
 
+const valueTop = Math.max(...history.map((p) => p.value), 0) * 1.06 || 1;
 const chartBlock = history.length
-  ? chartSVG(history, atRatio)
+  ? chartSVG(history, {
+      name: 'value', label: 'Net worth over time', fmt: (v) => money(round2(v)), axisFmt: short$,
+      gridVals: [0, valueTop / 2, valueTop], k: atRatio,
+    })
   : `<div style="padding:40px 0;text-align:center;color:var(--ink-muted)">The chart starts with the first data refresh.</div>`;
+
+// One point is not a line, so the switch only appears from two.
+const gainsBlock = gainsHistory.length < 2 ? '' : chartSVG(gainsHistory, {
+  name: 'gains', label: 'Market return over time, as a percent of money in',
+  fmt: (v) => pctText(v), axisFmt: (v) => pctText(v, 0),
+  gridVals: percentGrid(gainsHistory.map((p) => p.value)),
+  signed: true,
+  endDx: 16, // short label: sits over the last point, clear of a falling line
+});
 
 // Per-institution snapshot dates, for the browser-side staleness check.
 const asOfData = JSON.stringify(Object.fromEntries(insts.map((i) => [i.name, i.date])));
@@ -578,6 +600,12 @@ const html = `<!DOCTYPE html>
   .sect { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 4px 10px; }
   .sect h2 { font-size: 17px; font-weight: 750; }
   .sect span { color: var(--ink-muted); font-size: 12.5px; }
+  .sect h2 span { font-weight: 500; margin-left: 4px; }
+  .flip { align-self: center; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: -8px 0 -4px; border-radius: 99px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* The two-arrow button swaps the charts by a class on <body>. Gains is a
+     pre-tax chart, so the after-tax view always shows the net worth line. */
+  body:not(.show-gains) .gains-only, body.after-tax .gains-only { display: none; }
+  body.show-gains:not(.after-tax) .value-only { display: none; }
   /* Rows are separated by their container, so a row wrapped in <details>
      gets the same divider as a plain one. */
   .list { padding-top: 4px; padding-bottom: 4px; }
@@ -603,6 +631,8 @@ const html = `<!DOCTYPE html>
   .acct-line i { display: inline-block; width: 7px; height: 7px; border-radius: 99px; margin-right: 8px; vertical-align: 1px; }
   .fine { color: var(--ink-muted); font-size: 11.5px; text-align: center; margin-top: 18px; line-height: 1.6; }
   .chart { touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; cursor: crosshair; }
+  /* outline in the card colour, so a label stays readable where it crosses the line */
+  .chart text.endmark, .chart .scrubVal { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
   /* blur scales with font size so a 12px share count is hidden as well as the 44px total */
   .hide-values .money { filter: blur(0.4em); }
   /* WebKit does not reliably apply CSS filters to individual SVG elements,
@@ -639,9 +669,10 @@ const html = `<!DOCTYPE html>
     ${allocBar}
   </div>
 
-  <div class="sect"><h2>Growth</h2></div>
+  <div class="sect"><h2 class="value-only">Growth</h2>${gainsBlock && `<h2 class="gains-only">Gains <span>market return</span></h2>
+    <button class="flip pre-only" id="flip" type="button" aria-label="Show gains chart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></svg></button>`}</div>
   <div class="card">
-    ${chartBlock}${statsHTML}
+    <div class="value-only">${chartBlock}</div>${gainsBlock && `<div class="gains-only">${gainsBlock}</div>`}${statsHTML}
   </div>
 
   ${instRows ? `<div class="sect"><h2>Accounts</h2><span>${insts.length} institutions</span></div>
@@ -682,12 +713,20 @@ const html = `<!DOCTYPE html>
     document.getElementById('stale').hidden = false;
   })();
 
+  // The two-arrow button swaps the net worth chart and the gains chart.
+  (function () {
+    var flip = document.getElementById('flip');
+    if (!flip) return;
+    flip.addEventListener('click', function () {
+      var gains = document.body.classList.toggle('show-gains');
+      flip.setAttribute('aria-label', gains ? 'Show net worth chart' : 'Show gains chart');
+    });
+  })();
+
   // Chart scrubber: press and drag across the graph to read the value at a
   // point in time. Readings snap to real history points. While scrubbing, the
   // fixed x-axis labels give way to a single label for the point being read.
-  (function () {
-    var svg = document.querySelector('svg.chart');
-    if (!svg) return;
+  document.querySelectorAll('svg.chart').forEach(function (svg) {
     var prePts, taxPts;
     try {
       prePts = JSON.parse(svg.getAttribute('data-points') || '[]');
@@ -700,7 +739,7 @@ const html = `<!DOCTYPE html>
     var PL = +svg.getAttribute('data-pl');
     var PR = +svg.getAttribute('data-pr');
     var TOP = +svg.getAttribute('data-top'); // highest the label may sit
-    var el = function (id) { return svg.querySelector('#' + id); };
+    var el = function (cls) { return svg.querySelector('.' + cls); };
     var scrub = el('scrub'), sLine = el('scrubLine'), sDot = el('scrubDot');
     var sVal = el('scrubVal'), sMon = el('scrubMonth');
     var ticks = el('xticks'), ends = svg.querySelectorAll('.endmark');
@@ -759,7 +798,7 @@ const html = `<!DOCTYPE html>
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
       svg.addEventListener(ev, hide);
     });
-  })();
+  });
 </script>
 </body>
 </html>`;
@@ -772,7 +811,7 @@ for (const f of ['apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'site.w
   copyFileSync(join(root, f), join(out, f));
 }
 console.log(
-  `Wrote ${out}/index.html (${(html.length / 1024).toFixed(1)} KB), ${history.length} history points, ` +
+  `Wrote ${out}/index.html (${(html.length / 1024).toFixed(1)} KB), ${history.length} history points, ${gainsHistory.length} gains points, ` +
   `${insts.length} institutions, ${positions.length} merged positions` +
   (allKnown ? '.' : ' (gains hidden until every institution has net deposits).')
 );

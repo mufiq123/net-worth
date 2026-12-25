@@ -17,10 +17,11 @@ cron (hourly) → fetch.js → build.js → dist/index.html → deploy-pages
 |---|---|
 | `scripts/institutions.js` | The four institutions, the secret holding each access token, and their after-tax rates. |
 | `scripts/fetch.js` | Plaid → `data/*.json`. The only thing that touches credentials. |
+| `scripts/invested.js` | What went into each institution. Shared by `fetch.js` and `build.js`. |
 | `scripts/build.js` | `data/*.json` → `dist/index.html`. Pure function of the data; no network. |
 | `scripts/link.js` | Local Plaid Link flow per institution; saves the token as a GitHub secret. |
 | `data/latest.json` | Per-institution snapshot: total, cost basis, accounts, positions. |
-| `data/history.json` | `[{date, value, by: {public, fidelity, merrill, vio}}]`, one point per month. |
+| `data/history.json` | `[{date, value, by: {public, fidelity, merrill, vio}, gains: {value, invested, match}}]`, one point per month. |
 | `data/deposits.json` | Per-institution net-deposit method and ledger. See below. |
 | `.github/workflows/daily.yml` | Hourly schedule, fetch, build, commit, deploy. Runs on Node 24. |
 
@@ -210,6 +211,24 @@ anything.
 
 **Monthly history.** `history.json` holds one point per month. The current month's point is
 overwritten on each run, so it follows the headline total and freezes at the month's last run.
+
+**Gains chart.** The two-arrow button beside "Growth" swaps the net worth line for the market
+return over time: (value − invested − match) ÷ (invested + match), the owner's choice over
+Return, which the 401(k) match pushes above 200% in the first months. The area is green above 0%
+and red below. Every run saves `gains` on the current month's history point (value without the
+equity grant, the owner's money in, the match), so value and money in always come from the same
+run and past months aren't recomputed. The last point is measured at build time, so it equals
+the Market return figure. It's pre-tax, like that figure: the after-tax view hides the button and
+shows the net worth line.
+
+*Backfilled 2026-12-25* for the months before that:
+- *Public:* the ledger, less what sat outside the two accounts its past values cover: $2,250
+  deposited to the RIA (Nov 21, Jan 9, Feb 4; moved to the brokerage Jun 4, 2026), and the TAPX
+  account ($18.69 at the end of Jan, $229.67 Feb–Apr; closed in May). Checked against the statements.
+- *Fidelity:* the dated `Contributions` rows in `history.csv`, which add up to `base` exactly.
+- *Merrill:* the ESPP only. Shares per month from the values above; each purchase cost 85% of
+  Visa's month-end close, which gives the known $10,893.57 for 38 shares to within a cent.
+- *Oct and Nov 2026:* the deposits each month's last run had recorded.
 
 **Backfill (2026-09-28), from statements not kept in the repo.**
 - *Public:* the month-end value is the closing "total priced portfolio" on each Apex statement,
