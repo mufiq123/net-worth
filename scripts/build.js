@@ -600,7 +600,6 @@ const html = `<!DOCTYPE html>
   .sect { display: flex; align-items: baseline; justify-content: space-between; margin: 24px 4px 10px; }
   .sect h2 { font-size: 17px; font-weight: 750; }
   .sect span { color: var(--ink-muted); font-size: 12.5px; }
-  .sect h2 span { font-weight: 500; margin-left: 4px; }
   .flip { align-self: center; display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin: -8px 0 -4px; border-radius: 99px; border: 1px solid var(--rule-strong); background: var(--surface); color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent; }
   /* The two-arrow button swaps the charts by a class on <body>. Gains is a
      pre-tax chart, so the after-tax view always shows the net worth line. */
@@ -669,7 +668,7 @@ const html = `<!DOCTYPE html>
     ${allocBar}
   </div>
 
-  <div class="sect"><h2 class="value-only">Growth</h2>${gainsBlock && `<h2 class="gains-only">Gains <span>market return</span></h2>
+  <div class="sect"><h2 class="value-only">Net Worth</h2>${gainsBlock && `<h2 class="gains-only">Gains</h2>
     <button class="flip pre-only" id="flip" type="button" aria-label="Show gains chart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></svg></button>`}</div>
   <div class="card">
     <div class="value-only">${chartBlock}</div>${gainsBlock && `<div class="gains-only">${gainsBlock}</div>`}${statsHTML}

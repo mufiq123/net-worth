@@ -177,7 +177,7 @@ figure errs low.
 
 The toggle switches the whole page, not just the hero card. Both versions are built into the
 page and a class on `<body>` (`after-tax`) shows one or the other (`.pre-only` / `.tax-only`):
-- *Growth chart:* the same line scaled down by today's after-tax share (after-tax total ÷
+- *Net Worth chart:* the same line scaled down by today's after-tax share (after-tax total ÷
   pre-tax total) at every point, on the same axis so it visibly drops. Past after-tax values
   aren't known, so this is an approximation. The scrubber reads the line that's showing.
 - *Stats:* Net invested is unchanged; gain is after-tax value − net invested, so the 401(k)'s
@@ -212,7 +212,7 @@ anything.
 **Monthly history.** `history.json` holds one point per month. The current month's point is
 overwritten on each run, so it follows the headline total and freezes at the month's last run.
 
-**Gains chart.** The two-arrow button beside "Growth" swaps the net worth line for the market
+**Gains chart.** The two-arrow button beside "Net Worth" swaps the net worth line for the market
 return over time: (value − invested − match) ÷ (invested + match), the owner's choice over
 Return, which the 401(k) match pushes above 200% in the first months. The area is green above 0%
 and red below. Every run saves `gains` on the current month's history point (value without the
