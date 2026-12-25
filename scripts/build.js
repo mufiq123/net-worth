@@ -41,15 +41,24 @@ const prettyDate = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);
   return `${MONTHS[m - 1]} ${d}, ${y}`;
 };
-// The footer: when the last run got fresh data from Plaid, in Chicago time
-// (the build runs in UTC on GitHub). Data from before updated_at existed
-// has only a date.
+// When the last run got fresh data from Plaid, in Chicago time (the build
+// runs in UTC on GitHub): the hero line shows "Snapshot · date · time" and
+// the footer repeats it as "Last Updated: ...". Data from before
+// updated_at existed has only a date.
 const lastUpdated = latest?.updated_at
   ? 'Last Updated: ' + new Intl.DateTimeFormat('en-US', {
       timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric',
       hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
     }).format(new Date(latest.updated_at))
   : asOf ? `Last Updated: ${prettyDate(asOf)}` : '';
+
+const snapshotWhen = latest?.updated_at
+  ? new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', month: 'short', day: 'numeric', year: 'numeric',
+    }).format(new Date(latest.updated_at)) + ' · ' + new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Chicago', hour: 'numeric', minute: '2-digit', timeZoneName: 'short',
+    }).format(new Date(latest.updated_at))
+  : asOf ? prettyDate(asOf) : null;
 // History starts on the day the first account was linked, so the axis reads
 // in days ("Sep 28") until there is most of a year to show, then in months
 // ("Sep ’26").
@@ -626,7 +635,7 @@ const html = `<!DOCTYPE html>
   <div class="card hero-card">
     <div class="label" id="hero-label">Total net worth</div>
     <div class="hero money" id="hero-value">${money(total)}</div>
-    <div class="hero-sub">${asOf ? `Snapshot · ${prettyDate(asOf)}` : 'Waiting for the first refresh'}</div>
+    <div class="hero-sub">${snapshotWhen ? `Snapshot · ${snapshotWhen}` : 'Waiting for the first refresh'}</div>
     ${allocBar}
   </div>
 
