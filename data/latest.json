@@ -3,8 +3,8 @@
     "public": {
       "name": "Public",
       "date": "2026-12-24",
-      "total": 26821.12,
-      "cost_basis": null,
+      "total": 26825.22,
+      "cost_basis": 25346.6,
       "accounts": [
         {
           "name": "Roth IRA",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15677.06
+          "value": 15681.16
         },
         {
           "name": "RIA Asset Account",
@@ -55,7 +55,7 @@
           "value": 5408.01,
           "quantity": 7.9519,
           "price": 680.090292885977,
-          "cost_basis": null,
+          "cost_basis": 5303.86,
           "accounts": [
             "Roth IRA"
           ]
@@ -129,10 +129,10 @@
         {
           "ticker": "CASH",
           "name": "Cash",
-          "value": 825.13,
+          "value": 829.23,
           "quantity": null,
           "price": null,
-          "cost_basis": 825.13,
+          "cost_basis": 829.23,
           "cash": true,
           "accounts": [
             "Roth IRA",
@@ -310,6 +310,6 @@
     }
   },
   "date": "2026-12-24",
-  "total": 117220.36,
-  "updated_at": "2026-12-24T23:35:49.499Z"
+  "total": 117224.46,
+  "updated_at": "2026-12-25T02:26:50.749Z"
 }
