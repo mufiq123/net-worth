@@ -3,8 +3,8 @@
     "public": {
       "name": "Public",
       "date": "2026-12-24",
-      "total": 26825.22,
-      "cost_basis": 25346.6,
+      "total": 26823.64,
+      "cost_basis": 25345.02,
       "accounts": [
         {
           "name": "Roth IRA",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15681.16
+          "value": 15679.58
         },
         {
           "name": "RIA Asset Account",
@@ -129,10 +129,10 @@
         {
           "ticker": "CASH",
           "name": "Cash",
-          "value": 829.23,
+          "value": 827.65,
           "quantity": null,
           "price": null,
-          "cost_basis": 829.23,
+          "cost_basis": 827.65,
           "cash": true,
           "accounts": [
             "Roth IRA",
@@ -236,19 +236,19 @@
     "merrill": {
       "name": "Merrill",
       "date": "2026-12-24",
-      "total": 66373.35,
+      "total": 67111.5,
       "cost_basis": 11839.26,
       "excluded": [
         {
           "name": "Equity",
-          "value": 48924.36
+          "value": 49662.51
         }
       ],
       "accounts": [
         {
           "name": "Equity",
           "type": "Equity",
-          "value": 48924.36
+          "value": 49662.51
         },
         {
           "name": "ESPP",
@@ -260,9 +260,9 @@
         {
           "ticker": "V",
           "name": "Visa Inc - Ordinary Shares - Class A",
-          "value": 48924.36,
+          "value": 49662.51,
           "quantity": 111,
-          "price": 440.76,
+          "price": 447.41,
           "cost_basis": null,
           "accounts": [
             "Equity"
@@ -310,6 +310,6 @@
     }
   },
   "date": "2026-12-24",
-  "total": 117224.46,
-  "updated_at": "2026-12-25T02:26:50.749Z"
+  "total": 117961.03,
+  "updated_at": "2026-12-25T03:48:06.452Z"
 }
