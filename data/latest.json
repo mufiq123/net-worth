@@ -2,8 +2,8 @@
   "institutions": {
     "public": {
       "name": "Public",
-      "date": "2026-12-25",
-      "total": 26825.97,
+      "date": "2026-12-26",
+      "total": 26817.35,
       "cost_basis": 25367.81,
       "accounts": [
         {
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15681.91
+          "value": 15673.29
         },
         {
           "name": "RIA Asset Account",
@@ -129,9 +129,9 @@
         {
           "ticker": "BTC",
           "name": "Bitcoin",
-          "value": 828.02,
+          "value": 819.4,
           "quantity": 0.01672083,
-          "price": 49520.26902970726,
+          "price": 49004.744381708326,
           "cost_basis": 848.48,
           "accounts": [
             "Brokerage Account"
@@ -199,7 +199,7 @@
     },
     "fidelity": {
       "name": "Fidelity",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "total": 24028.41,
       "cost_basis": 23627.35,
       "accounts": [
@@ -247,7 +247,7 @@
     },
     "merrill": {
       "name": "Merrill",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "total": 67111.5,
       "cost_basis": 11839.26,
       "excluded": [
@@ -296,7 +296,7 @@
     },
     "vio": {
       "name": "Vio HYSA",
-      "date": "2026-12-25",
+      "date": "2026-12-26",
       "total": 159.99,
       "cost_basis": null,
       "accounts": [
@@ -321,7 +321,7 @@
       ]
     }
   },
-  "date": "2026-12-25",
-  "total": 118125.87,
-  "updated_at": "2026-12-26T02:53:28.764Z"
+  "date": "2026-12-26",
+  "total": 118117.25,
+  "updated_at": "2026-12-26T07:25:00.393Z"
 }
