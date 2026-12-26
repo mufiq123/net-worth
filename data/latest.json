@@ -3,7 +3,7 @@
     "public": {
       "name": "Public",
       "date": "2026-12-26",
-      "total": 26822.18,
+      "total": 26824.8,
       "cost_basis": 25367.81,
       "accounts": [
         {
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15678.12
+          "value": 15680.74
         },
         {
           "name": "RIA Asset Account",
@@ -129,9 +129,9 @@
         {
           "ticker": "BTC",
           "name": "Bitcoin",
-          "value": 824.23,
+          "value": 826.85,
           "quantity": 0.01672083,
-          "price": 49293.60564038986,
+          "price": 49450.296426672605,
           "cost_basis": 848.48,
           "accounts": [
             "Brokerage Account"
@@ -322,6 +322,6 @@
     }
   },
   "date": "2026-12-26",
-  "total": 118122.08,
-  "updated_at": "2026-12-26T14:58:41.303Z"
+  "total": 118124.7,
+  "updated_at": "2026-12-26T19:28:42.409Z"
 }
