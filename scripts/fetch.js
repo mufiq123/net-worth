@@ -91,7 +91,10 @@ if (REFRESH && investmentItems.length) {
 // Money market funds and uninvested cash are folded into one "Cash" position
 // per institution; build.js then merges it across institutions like any other
 // holding.
-const isCash = (sec) => sec.type === 'cash' || sec.is_cash_equivalent === true;
+// Plaid flags Public's Bitcoin as a cash equivalent (2026-12-25), so crypto is
+// never cash, whatever the flag says.
+const isCrypto = (sec) => sec.type === 'cryptocurrency';
+const isCash = (sec) => sec.type === 'cash' || (sec.is_cash_equivalent === true && !isCrypto(sec));
 const SUBTYPE_LABELS = {
   brokerage: 'Brokerage', roth: 'Roth IRA', ira: 'IRA', '401k': '401(k)', '403b': '403(b)',
   'stock plan': 'Stock plan', 'non-taxable brokerage account': 'Brokerage', hsa: 'HSA',
@@ -273,6 +276,7 @@ async function plaidHoldings(inst) {
       cost_basis: basis != null ? round2(basis) : null,
       accounts: acctNames[h.account_id] ? [label(acctNames[h.account_id])] : [],
       ...(grant ? { exclude_from_gains: true } : {}),
+      ...(isCrypto(sec) ? { crypto: true } : {}),
     });
   }
   // Some institutions (Public) report part of an account's uninvested cash only
@@ -441,9 +445,9 @@ function classify(tx, secById) {
   if (!MONEY_KINDS.has(kind) && tx.type !== 'transfer') return null; // buys, sells, dividends, fees
   const sec = secById[tx.security_id];
   if (NOT_MONEY.test(tx.name || '')) return { counted: false, why: 'internal' };
-  if (sec && sec.is_cash_equivalent && sec.type !== 'cash') return { counted: false, why: 'internal' };
+  if (sec && isCash(sec) && sec.type !== 'cash') return { counted: false, why: 'internal' };
 
-    if (kind === 'cash/deposit' && sec && sec.type && sec.type !== 'cash' && !sec.is_cash_equivalent) return { counted: false, why: 'income' };
+    if (kind === 'cash/deposit' && sec && sec.type && !isCash(sec)) return { counted: false, why: 'income' };
   if (!round2(tx.amount || 0)) return { counted: false, why: 'position' };
   // Public's cash rewards count as money in here, but the after-tax toggle
   // treats them as earnings, since the owner didn't deposit them.

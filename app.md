@@ -78,7 +78,9 @@ Per-institution staleness is still the banner's job.
 
 **Cash is one holding.** Securities with `type: cash` or `is_cash_equivalent` (`CUR:USD`,
 SPAXX-style money market funds) become one `Cash` position per institution, and `build.js`
-merges that across institutions like any other holding. `fetch.js` logs whenever account
+merges that across institutions like any other holding. Crypto is the exception: Plaid flags
+Public's Bitcoin `is_cash_equivalent` although its type is `cryptocurrency` (seen 2026-12-25), so
+that type always counts as a holding, shown with its full coin amount. `fetch.js` logs whenever account
 balances and holdings disagree by more than $1, which is the sign that cash is being reported
 outside the holdings.
 

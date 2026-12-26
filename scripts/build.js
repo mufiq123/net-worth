@@ -440,7 +440,8 @@ if (positions.length) {
     const gainLine = gain == null ? '' : `<span class="${gain >= 0 ? 'up' : 'down'}">${gain >= 0 ? '+' : '−'}${Math.abs(gain).toFixed(1)}%</span>`;
     const detail = p.cash
       ? ''
-      : [p.quantity != null ? `${Number(p.quantity).toFixed(2)} shares` : '', p.price != null ? `@ ${money(p.price)}` : '']
+      // Coins are held in small fractions, so crypto shows its full amount.
+      : [p.quantity == null ? '' : p.crypto ? `${+Number(p.quantity).toFixed(8)} ${p.ticker || 'coins'}` : `${Number(p.quantity).toFixed(2)} shares`, p.price != null ? `@ ${money(p.price)}` : '']
           .filter(Boolean).join(' ');
     // The tag colour is passed as --t; the tag derives its tint from it.
     const tags = [
