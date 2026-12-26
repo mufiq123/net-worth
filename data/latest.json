@@ -3,8 +3,8 @@
     "public": {
       "name": "Public",
       "date": "2026-12-25",
-      "total": 26832.05,
-      "cost_basis": 25353.43,
+      "total": 26825.97,
+      "cost_basis": 25367.81,
       "accounts": [
         {
           "name": "Roth IRA",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15687.99
+          "value": 15681.91
         },
         {
           "name": "RIA Asset Account",
@@ -127,17 +127,16 @@
           ]
         },
         {
-          "ticker": "CASH",
-          "name": "Cash",
-          "value": 836.06,
-          "quantity": null,
-          "price": null,
-          "cost_basis": 836.06,
-          "cash": true,
+          "ticker": "BTC",
+          "name": "Bitcoin",
+          "value": 828.02,
+          "quantity": 0.01672083,
+          "price": 49520.26902970726,
+          "cost_basis": 848.48,
           "accounts": [
-            "Roth IRA",
             "Brokerage Account"
-          ]
+          ],
+          "crypto": true
         },
         {
           "ticker": "VHT",
@@ -181,6 +180,19 @@
           "cost_basis": 279.85,
           "accounts": [
             "Roth IRA"
+          ]
+        },
+        {
+          "ticker": "CASH",
+          "name": "Cash",
+          "value": 1.96,
+          "quantity": null,
+          "price": null,
+          "cost_basis": 1.96,
+          "cash": true,
+          "accounts": [
+            "Roth IRA",
+            "Brokerage Account"
           ]
         }
       ]
@@ -310,6 +322,6 @@
     }
   },
   "date": "2026-12-25",
-  "total": 118131.95,
-  "updated_at": "2026-12-26T01:20:40.626Z"
+  "total": 118125.87,
+  "updated_at": "2026-12-26T02:53:28.764Z"
 }
