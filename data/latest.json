@@ -3,13 +3,13 @@
     "public": {
       "name": "Public",
       "date": "2026-12-31",
-      "total": 26484.22,
+      "total": 26215.78,
       "cost_basis": 25371.59,
       "accounts": [
         {
           "name": "Roth IRA",
           "type": "Roth IRA",
-          "value": 10973.64
+          "value": 10891.86
         },
         {
           "name": "Treasury Account",
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15510.58
+          "value": 15323.92
         },
         {
           "name": "RIA Asset Account",
@@ -41,9 +41,9 @@
         {
           "ticker": "VGT",
           "name": "Vanguard World Fund - Vanguard Information Technology ETF",
-          "value": 6734.8,
+          "value": 6672.81,
           "quantity": 62.57362,
-          "price": 107.63002044631588,
+          "price": 106.63934737993424,
           "cost_basis": 5888.29,
           "accounts": [
             "Brokerage Account"
@@ -52,9 +52,9 @@
         {
           "ticker": "VOO",
           "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
-          "value": 5334.53,
+          "value": 5304.59,
           "quantity": 7.9519,
-          "price": 670.8497340258302,
+          "price": 667.0845961342573,
           "cost_basis": 5303.86,
           "accounts": [
             "Roth IRA"
@@ -63,9 +63,9 @@
         {
           "ticker": "VOO",
           "name": "Vanguard Index Funds - Vanguard S&P 500 ETF",
-          "value": 4101.56,
+          "value": 4078.54,
           "quantity": 6.11397,
-          "price": 670.8505275622878,
+          "price": 667.0853798759235,
           "cost_basis": 4139.79,
           "accounts": [
             "Brokerage Account"
@@ -74,9 +74,9 @@
         {
           "ticker": "QQQM",
           "name": "Invesco Exchange-Traded Fund Trust II - Invesco NASDAQ 100 ETF",
-          "value": 2117.76,
+          "value": 2099.64,
           "quantity": 7.67637,
-          "price": 275.8803965937025,
+          "price": 273.5199058930197,
           "cost_basis": 2360.9,
           "accounts": [
             "Roth IRA"
@@ -85,9 +85,9 @@
         {
           "ticker": "ARKG",
           "name": "ARK ETF Trust - ARK Genomic Revolution ETF",
-          "value": 1600.4,
+          "value": 1578.87,
           "quantity": 35.88333,
-          "price": 44.600097036702,
+          "price": 44.00009698096581,
           "cost_basis": 1550,
           "accounts": [
             "Brokerage Account"
@@ -96,9 +96,9 @@
         {
           "ticker": "VGT",
           "name": "Vanguard World Fund - Vanguard Information Technology ETF",
-          "value": 1569.82,
+          "value": 1555.38,
           "quantity": 14.58538,
-          "price": 107.62969494109855,
+          "price": 106.63966245651467,
           "cost_basis": 1713.88,
           "accounts": [
             "Roth IRA"
@@ -107,31 +107,20 @@
         {
           "ticker": "ARKG",
           "name": "ARK ETF Trust - ARK Genomic Revolution ETF",
-          "value": 1087.07,
+          "value": 1072.45,
           "quantity": 24.37384,
-          "price": 44.59986608593475,
+          "price": 44.00004266869726,
           "cost_basis": 914.91,
           "accounts": [
             "Roth IRA"
           ]
         },
         {
-          "ticker": "ANT",
-          "name": "Anthropic PBC - Ordinary Shares - Class A",
-          "value": 876,
-          "quantity": 5.63599,
-          "price": 155.42965832089837,
-          "cost_basis": 500,
-          "accounts": [
-            "Brokerage Account"
-          ]
-        },
-        {
           "ticker": "BTC",
           "name": "Bitcoin",
-          "value": 854.48,
+          "value": 842.99,
           "quantity": 0.01672083,
-          "price": 51102.72635987568,
+          "price": 50415.559514689165,
           "cost_basis": 848.48,
           "accounts": [
             "Brokerage Account"
@@ -139,11 +128,22 @@
           "crypto": true
         },
         {
+          "ticker": "ANT",
+          "name": "Anthropic PBC - Ordinary Shares - Class A",
+          "value": 817.54,
+          "quantity": 5.63599,
+          "price": 145.05703523249687,
+          "cost_basis": 500,
+          "accounts": [
+            "Brokerage Account"
+          ]
+        },
+        {
           "ticker": "VHT",
           "name": "Vanguard World Fund - Vanguard Health Care ETF",
-          "value": 787.21,
+          "value": 784.79,
           "quantity": 2.35515,
-          "price": 334.2504723690636,
+          "price": 333.2229369679213,
           "cost_basis": 746,
           "accounts": [
             "Brokerage Account"
@@ -152,9 +152,9 @@
         {
           "ticker": "GOOG",
           "name": "Alphabet Inc - Ordinary Shares - Class C",
-          "value": 556.36,
+          "value": 554.08,
           "quantity": 2,
-          "price": 278.18,
+          "price": 277.04,
           "cost_basis": 556.89,
           "accounts": [
             "Roth IRA"
@@ -163,9 +163,9 @@
         {
           "ticker": "ARKK",
           "name": "ARK ETF Trust - ARK Innovation ETF",
-          "value": 554.61,
+          "value": 546.86,
           "quantity": 7.37802,
-          "price": 75.17057421909944,
+          "price": 74.12015689846328,
           "cost_basis": 563,
           "accounts": [
             "Brokerage Account"
@@ -174,9 +174,9 @@
         {
           "ticker": "SPCX",
           "name": "Space Exploration Technologies Corp. - Ordinary Shares - Class A",
-          "value": 303.88,
+          "value": 301.5,
           "quantity": 2,
-          "price": 151.94,
+          "price": 150.75,
           "cost_basis": 279.85,
           "accounts": [
             "Roth IRA"
@@ -200,22 +200,22 @@
     "fidelity": {
       "name": "Fidelity",
       "date": "2026-12-31",
-      "total": 24630.67,
+      "total": 24276.21,
       "cost_basis": 24270.07,
       "accounts": [
         {
           "name": "VISA 401K PLAN",
           "type": "401(k)",
-          "value": 24630.67
+          "value": 24276.21
         }
       ],
       "positions": [
         {
           "ticker": "SP.500.INDEX.PL.CL.D",
           "name": "SP 500 INDEX PL CL D - contribution",
-          "value": 13780.11,
+          "value": 13617.65,
           "quantity": 38.681,
-          "price": 356.25,
+          "price": 352.05,
           "cost_basis": 13247.49,
           "accounts": [
             "VISA 401K PLAN"
@@ -224,9 +224,9 @@
         {
           "ticker": "TRP.LRG.CAP.GR.TR.D",
           "name": "Trp Lrg Cap Gr Tr D",
-          "value": 9931.38,
+          "value": 9750.34,
           "quantity": 369.471,
-          "price": 26.88,
+          "price": 26.39,
           "cost_basis": 10102.98,
           "accounts": [
             "VISA 401K PLAN"
@@ -235,9 +235,9 @@
         {
           "ticker": "VG.TOT.STK.MKT.IDX.C",
           "name": "Vg Tot Stk Mkt Idx C",
-          "value": 919.18,
+          "value": 908.22,
           "quantity": 6.05,
-          "price": 151.93,
+          "price": 150.12,
           "cost_basis": 919.6,
           "accounts": [
             "VISA 401K PLAN"
@@ -248,7 +248,7 @@
     "merrill": {
       "name": "Merrill",
       "date": "2026-12-31",
-      "total": 66466.5,
+      "total": 66282.81,
       "cost_basis": 11839.26,
       "excluded": [
         {
@@ -265,7 +265,7 @@
         {
           "name": "ESPP",
           "type": "ESPP",
-          "value": 17281.29
+          "value": 17097.6
         }
       ],
       "positions": [
@@ -284,9 +284,9 @@
         {
           "ticker": "V",
           "name": "Visa Inc - Ordinary Shares - Class A",
-          "value": 17281.29,
+          "value": 17097.6,
           "quantity": 39,
-          "price": 443.11,
+          "price": 438.4,
           "cost_basis": 11839.26,
           "accounts": [
             "ESPP"
@@ -322,6 +322,6 @@
     }
   },
   "date": "2026-12-31",
-  "total": 117741.38,
-  "updated_at": "2026-12-31T06:49:28.819Z"
+  "total": 116934.79,
+  "updated_at": "2026-12-31T15:28:28.514Z"
 }
