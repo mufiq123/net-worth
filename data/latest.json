@@ -2,8 +2,8 @@
   "institutions": {
     "public": {
       "name": "Public",
-      "date": "2026-12-31",
-      "total": 26085.49,
+      "date": "2027-01-01",
+      "total": 26089.96,
       "cost_basis": 25371.59,
       "accounts": [
         {
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15226.91
+          "value": 15231.38
         },
         {
           "name": "RIA Asset Account",
@@ -118,9 +118,9 @@
         {
           "ticker": "BTC",
           "name": "Bitcoin",
-          "value": 823.49,
+          "value": 827.96,
           "quantity": 0.01672083,
-          "price": 49249.34946411153,
+          "price": 49516.6806910901,
           "cost_basis": 848.48,
           "accounts": [
             "Brokerage Account"
@@ -199,23 +199,23 @@
     },
     "fidelity": {
       "name": "Fidelity",
-      "date": "2026-12-31",
-      "total": 24276.21,
+      "date": "2027-01-01",
+      "total": 24043.59,
       "cost_basis": 24270.07,
       "accounts": [
         {
           "name": "VISA 401K PLAN",
           "type": "401(k)",
-          "value": 24276.21
+          "value": 24043.59
         }
       ],
       "positions": [
         {
           "ticker": "SP.500.INDEX.PL.CL.D",
           "name": "SP 500 INDEX PL CL D - contribution",
-          "value": 13617.65,
+          "value": 13496.58,
           "quantity": 38.681,
-          "price": 352.05,
+          "price": 348.92,
           "cost_basis": 13247.49,
           "accounts": [
             "VISA 401K PLAN"
@@ -224,9 +224,9 @@
         {
           "ticker": "TRP.LRG.CAP.GR.TR.D",
           "name": "Trp Lrg Cap Gr Tr D",
-          "value": 9750.34,
+          "value": 9646.89,
           "quantity": 369.471,
-          "price": 26.39,
+          "price": 26.11,
           "cost_basis": 10102.98,
           "accounts": [
             "VISA 401K PLAN"
@@ -235,9 +235,9 @@
         {
           "ticker": "VG.TOT.STK.MKT.IDX.C",
           "name": "Vg Tot Stk Mkt Idx C",
-          "value": 908.22,
+          "value": 900.12,
           "quantity": 6.05,
-          "price": 150.12,
+          "price": 148.78,
           "cost_basis": 919.6,
           "accounts": [
             "VISA 401K PLAN"
@@ -247,20 +247,20 @@
     },
     "merrill": {
       "name": "Merrill",
-      "date": "2026-12-31",
-      "total": 66120.57,
+      "date": "2027-01-01",
+      "total": 65136,
       "cost_basis": 11839.26,
       "excluded": [
         {
           "name": "Equity",
-          "value": 49185.21
+          "value": 48200.64
         }
       ],
       "accounts": [
         {
           "name": "Equity",
           "type": "Equity",
-          "value": 49185.21
+          "value": 48200.64
         },
         {
           "name": "ESPP",
@@ -272,9 +272,9 @@
         {
           "ticker": "V",
           "name": "Visa Inc - Ordinary Shares - Class A",
-          "value": 49185.21,
+          "value": 48200.64,
           "quantity": 111,
-          "price": 443.11,
+          "price": 434.24,
           "cost_basis": null,
           "accounts": [
             "Equity"
@@ -296,21 +296,21 @@
     },
     "vio": {
       "name": "Vio HYSA",
-      "date": "2026-12-31",
-      "total": 159.99,
+      "date": "2027-01-01",
+      "total": 170.43,
       "cost_basis": null,
       "accounts": [
         {
           "name": "ONLINE SAVINGS",
           "type": "Savings",
-          "value": 159.99
+          "value": 170.43
         }
       ],
       "positions": [
         {
           "ticker": "HYSA",
           "name": "High-yield savings",
-          "value": 159.99,
+          "value": 170.43,
           "quantity": null,
           "price": null,
           "cost_basis": null,
@@ -321,7 +321,7 @@
       ]
     }
   },
-  "date": "2026-12-31",
-  "total": 116642.26,
-  "updated_at": "2027-01-01T02:52:24.349Z"
+  "date": "2027-01-01",
+  "total": 115439.98,
+  "updated_at": "2027-01-01T11:26:21.890Z"
 }
