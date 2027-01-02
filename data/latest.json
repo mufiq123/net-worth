@@ -3,7 +3,7 @@
     "public": {
       "name": "Public",
       "date": "2027-01-01",
-      "total": 26082.62,
+      "total": 26046.03,
       "cost_basis": 25371.59,
       "accounts": [
         {
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15224.04
+          "value": 15187.45
         },
         {
           "name": "RIA Asset Account",
@@ -116,18 +116,6 @@
           ]
         },
         {
-          "ticker": "BTC",
-          "name": "Bitcoin",
-          "value": 820.62,
-          "quantity": 0.01672083,
-          "price": 49077.70726692396,
-          "cost_basis": 848.48,
-          "accounts": [
-            "Brokerage Account"
-          ],
-          "crypto": true
-        },
-        {
           "ticker": "ANT",
           "name": "Anthropic PBC - Ordinary Shares - Class A",
           "value": 806,
@@ -137,6 +125,18 @@
           "accounts": [
             "Brokerage Account"
           ]
+        },
+        {
+          "ticker": "BTC",
+          "name": "Bitcoin",
+          "value": 784.03,
+          "quantity": 0.01672083,
+          "price": 46889.41876689136,
+          "cost_basis": 848.48,
+          "accounts": [
+            "Brokerage Account"
+          ],
+          "crypto": true
         },
         {
           "ticker": "VHT",
@@ -322,6 +322,6 @@
     }
   },
   "date": "2027-01-01",
-  "total": 115432.64,
-  "updated_at": "2027-01-01T20:02:42.786Z"
+  "total": 115396.05,
+  "updated_at": "2027-01-02T01:18:34.526Z"
 }
