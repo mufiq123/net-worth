@@ -3,7 +3,7 @@
     "public": {
       "name": "Public",
       "date": "2027-01-02",
-      "total": 26043.76,
+      "total": 26037.96,
       "cost_basis": 25371.59,
       "accounts": [
         {
@@ -24,7 +24,7 @@
         {
           "name": "Brokerage Account",
           "type": "Brokerage",
-          "value": 15185.18
+          "value": 15179.38
         },
         {
           "name": "RIA Asset Account",
@@ -127,18 +127,6 @@
           ]
         },
         {
-          "ticker": "BTC",
-          "name": "Bitcoin",
-          "value": 781.76,
-          "quantity": 0.01672083,
-          "price": 46753.659955875395,
-          "cost_basis": 848.48,
-          "accounts": [
-            "Brokerage Account"
-          ],
-          "crypto": true
-        },
-        {
           "ticker": "VHT",
           "name": "Vanguard World Fund - Vanguard Health Care ETF",
           "value": 780.73,
@@ -148,6 +136,18 @@
           "accounts": [
             "Brokerage Account"
           ]
+        },
+        {
+          "ticker": "BTC",
+          "name": "Bitcoin",
+          "value": 775.96,
+          "quantity": 0.01672083,
+          "price": 46406.78722288308,
+          "cost_basis": 848.48,
+          "accounts": [
+            "Brokerage Account"
+          ],
+          "crypto": true
         },
         {
           "ticker": "GOOG",
@@ -322,6 +322,6 @@
     }
   },
   "date": "2027-01-02",
-  "total": 115393.78,
-  "updated_at": "2027-01-02T07:51:35.249Z"
+  "total": 115387.98,
+  "updated_at": "2027-01-02T15:29:51.395Z"
 }
